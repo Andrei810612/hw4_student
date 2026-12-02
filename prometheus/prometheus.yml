@@ -4,7 +4,9 @@ scrape_configs:
   - job_name: 'ml_monitoring'
     scrape_interval: 5s
     static_configs:
-      - targets: ['host.docker.internal:8000']  # экспортер из ноутбука (Windows)
+      # host.docker.internal — экспортер запущен локально на хосте (Windows)
+      # app — экспортер в контейнере docker-compose
+      - targets: ['host.docker.internal:8000', 'app:8000']
 
 rule_files:
   - alert_rules.yml

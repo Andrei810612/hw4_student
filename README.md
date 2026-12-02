@@ -32,6 +32,18 @@ docker run --rm -p 9090:9090 -v ${PWD}/prometheus/prometheus.yml:/etc/prometheus
 будет в состоянии FIRING, потому что f1 на дрифтнутых данных просел
 с 0.57 до 0.29 (правило: текущий f1 < эталон * 0.9).
 
+## Вариант без установки Python — всё в Docker
+
+Если не хочется ставить библиотеки, есть docker-compose:
+
+```
+docker compose up
+```
+
+Поднимется экспортер (контейнер app) и Prometheus с алертом.
+Через ~20 секунд на http://localhost:9090/alerts алерт будет FIRING.
+Выключить: docker compose down.
+
 ## Коротко что получилось
 
 - датасет credit-g (1000 заявок), модель catboost, f1 на тесте 0.5714
