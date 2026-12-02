@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Личные заметки (не публиковать)
+пояснения*.md
+текст_для_видео.md
+
+# Артефакты обучения
+catboost_info/

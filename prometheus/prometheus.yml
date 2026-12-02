@@ -1,0 +1,10 @@
+# Конфиг Prometheus: сбор метрик мониторинга ML-модели
+
+scrape_configs:
+  - job_name: 'ml_monitoring'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['host.docker.internal:8000']  # экспортер из ноутбука (Windows)
+
+rule_files:
+  - alert_rules.yml

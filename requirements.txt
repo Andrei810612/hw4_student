@@ -1,0 +1,9 @@
+pandas
+scikit-learn
+catboost
+evidently
+prometheus-client
+matplotlib
+jupyter
+nbconvert
+ipykernel

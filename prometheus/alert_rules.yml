@@ -1,0 +1,13 @@
+# Правило алерта: F1 модели упал более чем на 10% от эталона — деградация качества
+groups:
+  - name: ml_model_alerts
+    rules:
+      - alert: ModelF1Degradation
+        expr: ml_model_f1_current < ml_model_f1_baseline * 0.9
+        for: 10s
+        labels:
+          severity: warning
+          team: ml
+        annotations:
+          summary: "F1 модели кредитного скоринга деградировал более чем на 10%"
+          description: "Текущее F1: {{ $value }}, эталон: более чем на 10% выше. Вероятен дрифт данных — требуется переобучение."
